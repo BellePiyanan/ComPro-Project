@@ -1,0 +1,46 @@
+import gamepad
+from cyberpi import *
+import time
+
+console.println('start')
+
+STOP = 90
+FORWARD = 120
+REVERSE = 60
+
+PORT1 = 1
+PORT4 = 4
+
+while True:
+    speed = -gamepad.get_joystick('Rx')
+    turn = -gamepad.get_joystick('Ly')
+    left_power = -(speed - turn)
+    right_power = -(speed + turn)
+    mbot2.drive_power(left_power, right_power)
+
+    up = gamepad.is_key_pressed('Up')
+    down = gamepad.is_key_pressed('Down')
+    left = gamepad.is_key_pressed('L1')
+    right = gamepad.is_key_pressed('L2')
+    r1 = gamepad.is_key_pressed('R1')
+
+    if r1:
+        mbot2.motor_set(100, 1)
+    else:
+        mbot2.motor_set(0, 1)
+
+    if up:
+        mbot2.servo_set(FORWARD, PORT1)
+    elif down:
+        mbot2.servo_set(REVERSE, PORT1)
+    else:
+        mbot2.servo_set(STOP, PORT1)
+
+    if right:
+        mbot2.servo_set(FORWARD, PORT4)
+    elif left:
+        mbot2.servo_set(REVERSE, PORT4)
+    else:
+        mbot2.servo_set(STOP, PORT4)
+
+    time.sleep(0.02)
